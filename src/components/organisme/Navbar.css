@@ -10,7 +10,7 @@ nav,
     margin: 0 0;
     transform: translate(-50%, -50%);
     width: 80%;
-    z-index: 100;
+    z-index: 1;
     box-sizing: border-box;
 }
 
@@ -94,7 +94,7 @@ nav,
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
-    width: 50%; 
+    width: 50%;
 }
 
 @keyframes open_burger_navbar {
@@ -154,4 +154,3 @@ nav,
         padding: 10px 12px;
     }
 }
-

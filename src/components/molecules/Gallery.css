@@ -1,0 +1,99 @@
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+    .gallery_item {
+        height: 250px;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border-radius: 10px;
+        width: 100%;
+        transition: all 0.3s ease;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        border: 2px solid rgba(119, 119, 119, 0.294);
+        background-color: rgba(99, 106, 113, 0.22);
+        backdrop-filter: blur(5px);
+        border-radius: 20px;
+        img {
+            width: auto;
+            height: 100%;
+        }
+        &:hover {
+            scale: 1.1;
+            cursor: pointer;
+            z-index: 1;
+        }
+    }
+}
+
+
+@media (max-width: 1830px) {
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 8px;
+        width: 100%;
+        .gallery_item {
+            min-height: 200px;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 10px;
+            width: 100%;
+            height: 36px;
+            transition: all 0.3s ease;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            img {
+                width: auto;
+                height: 100%;
+            }
+            &:hover {
+                scale: 1.1;
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 8px;
+        width: 100%;
+        .gallery_item {
+            height: 200px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 10px;
+            width: 100%;
+            transition: all 0.3s ease;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            img {
+                width: auto;
+                height: 100%;
+            }
+            &:hover {
+                scale: 1.1;
+                cursor: pointer;
+            }
+        }
+    }
+}

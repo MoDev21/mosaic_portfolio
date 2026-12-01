@@ -1,11 +1,23 @@
 import React, { useEffect } from 'react'
 import './Carousel.css'
-
+import { motion, useScroll, useTransform } from 'framer-motion';
 export function Carousel({...props}) {
 
   // var diaporamaImages__container = document.querySelector(".Carousel__container");
   // const [selected, setSelected] = React.useState(true);
-    
+  const { scrollY } = useScroll();
+
+  const scale = useTransform(
+      scrollY,
+      [1000, 1200],
+      ['0', '1']
+  );
+
+  const opacity = useTransform(
+      scrollY,
+      [1000, 1200],
+      ['0', '1']
+  );
   const [diaporamaImages, setDiaporamaImages] = React.useState([
     {
       src: "src/assets/images/1e83c516174771163ca1cff04aca.jpg",
@@ -53,7 +65,7 @@ export function Carousel({...props}) {
 
   // const [transitionStatus, setTransitionStatus] = React.useState("Idle");
 
-    
+
   function handleClick(event, e_index) {
     console.log("clicked ", event.target.alt);
     // event.target.className = "select_img";
@@ -83,10 +95,16 @@ export function Carousel({...props}) {
 
   return (
 
-    <div className="Carousel">
+    <div
+      className="Carousel"
+      style={{
+        scale,
+        opacity
+      }}
+    >
       <h2 style={{ fontSize: '3rem' }}>Portfolio</h2>
       <div className="Carousel__viewport">
-        <div 
+        <div
           className="Carousel__container"
           style={{
             transform: `translate(30%, 0px)`,

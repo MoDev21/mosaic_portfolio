@@ -6,8 +6,8 @@
     place-content: center;
     place-items: center;
     flex-grow: 1;
-    margin: 3dvh 0px;
-
+    margin: 0 0px;
+    height: 100vh;
 
   @media (max-width: 1024px) {
     padding: 32px 20px 24px;
@@ -18,12 +18,11 @@
 
 
 .hero_section__container {
-    
+
     padding: 20px 36px;
     border-radius: 20px;
     height: 942px;
     width: 1600px;
-    z-index: 2;
     box-sizing: border-box;
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
@@ -34,9 +33,10 @@
     align-items: center;
     justify-content: center;
     flex-wrap: nowrap;
-    margin: -7px 0px;
+    margin: 0px 0px;
     overflow: hidden;
     position: relative;
+    transform-origin: 50% 50%;
 
     .hero-section-content {
         display: flex;

@@ -24,11 +24,12 @@ import BlurBackground from '../../components/atoms/BlurBackground'
 import antivirus from '../../assets/Portfolio/antivirus/4139e2805927715ce5873dc3d84.png'
 import KofiSection from '../organisme/KofiSection'
 import Footer from '../organisme/Footer'
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 
 
 export default function Home({ ...props }) {
-  
+  const { scrollY } = useScroll();
   const navigationLinks = [
     {
       href: "#center",
@@ -47,18 +48,37 @@ export default function Home({ ...props }) {
     },
   ]
 
+  const scale = useTransform(
+      scrollY,
+      [0, 400],
+      ['1', '.002']
+  );
 
+  const opacity = useTransform(
+      scrollY,
+      [400, 1000],
+      ['1', '0']
+  );
   return (
     <>
-      <section id="center">
-        
-        <div className='hero_section__container'>
+      <Navbar activate_page={props.activate_page} active_page_name="Home"/>
+      <section
+        id="center"
+
+      >
+
+        <div
+          className='hero_section__container'
+          style={{
+            scale,
+            opacity
+          }}
+        >
           <DiamondMosaic />
           <BlurBackground className='blur-background'/>
-          <Navbar activate_page={props.activate_page} active_page_name="Home"/>
           <div className="hero-section-content">
             <h1>Bringing imaginations into reality through GRAPHIC DESIGN</h1>
-            {/* <p> 
+            {/* <p>
               Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
             </p>
             <CountButton count={count} setCount={setCount} />*/}
@@ -68,7 +88,11 @@ export default function Home({ ...props }) {
 
       </section>
       <section>
-        <Carousel activate_page={props.activate_page} setSelectedCategory={props.setSelectedCategory}/>
+        <Carousel
+          activate_page={props.activate_page}
+          setSelectedCategory={props.setSelectedCategory}
+
+        />
       </section>
 
       {/* <div className="ticks"></div> */}
@@ -80,9 +104,9 @@ export default function Home({ ...props }) {
           <div className="home__about_me_modalbox_info">
             <h2>About me</h2>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque tincidunt diam ac turpis tristique, ac sagittis justo tristique. Nullam cursus, 
-              ligula vitae consectetur vulputate, ligula ipsum placerat arcu, ut hendrerit orci augue non purus. 
-              Fusce vel ex euismod, tempor sapien ut, varius nunc. 
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque tincidunt diam ac turpis tristique, ac sagittis justo tristique. Nullam cursus,
+              ligula vitae consectetur vulputate, ligula ipsum placerat arcu, ut hendrerit orci augue non purus.
+              Fusce vel ex euismod, tempor sapien ut, varius nunc.
             </p>
             <CTAButton name="more about me" page="About" activate_page={props.activate_page}/>
           </div>
@@ -94,7 +118,6 @@ export default function Home({ ...props }) {
           <Motherboard />
           <Sports /> */}
         </div>
-        <KofiSection />
       </section>
       <Footer />
     </>

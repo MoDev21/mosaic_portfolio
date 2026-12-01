@@ -20,7 +20,7 @@
         "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
       }
     ]
-  }, 
+  },
   {
     "id": 2,
     "github": "",
@@ -41,7 +41,7 @@
   {
     "id": 3,
     "github": "",
-    "tags": ["Graphic Design"],
+    "tags": ["Animation"],
     "diaporama_array": [
       {
         "title": "Le retour du Petit Prince",
@@ -63,7 +63,7 @@
       {
         "title": "Tour de france 2024",
         "src": "src/assets/Portfolio/Tour-de-france/Tour_de_France.png",
-        "description": ""
+        "description": "This is a poster I made for the Tour de France"
       }
     ]
   },
@@ -75,8 +75,106 @@
       {
         "title": "Brother from another mother",
         "src": "src/assets/Portfolio/BFAM/bfamBQ.jpg",
+        "description": "The inspiration for that was thinking about how seals are the dogs of the sea and how dogs are the seals of the lands. This lead to imaging how they play together with a ball. So they brothers from another mother. \n\nIts good hoodie, tshirt or even frame to give a friend."
+      },
+      {
+        "title": "White hoodies",
+        "src": "src/assets/Portfolio/BFAM/subfolder/il_fullxfull.6517435616_re8j.jpg",
+        "description": "White hoodies with it"
+      },
+      {
+        "title": "Brother from another mother",
+        "src": "src/assets/Portfolio/BFAM/subfolder/il_fullxfull.6517435788_ksmx.jpg",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "github": "",
+    "tags": ["Graphic Design"],
+    "diaporama_array": [
+      {
+        "title": "Sunrise Café Logo",
+        "src": "src/assets/Portfolio/sunrise_cafe_logo/sunrise_cafe_logo3.png",
+        "description": ""
+      },
+      {
+        "title": "Sunrise Café Logo",
+        "src": "src/assets/Portfolio/sunrise_cafe_logo/sunrise_cafe_logo_brief.png",
+        "description": ""
+      },
+      {
+        "title": "Sunrise Café Logo",
+        "src": "src/assets/Portfolio/sunrise_cafe_logo/sunrise_cafe_logo1.png",
+        "description": ""
+      },
+      {
+        "title": "Sunrise Café Logo",
+        "src": "src/assets/Portfolio/sunrise_cafe_logo/sunrise_cafe_logo2.png",
+        "description": ""
+      },
+      {
+        "title": "Sunrise Café Logo",
+        "src": "src/assets/Portfolio/sunrise_cafe_logo/sunrise_cafe_logo3.png",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "github": "",
+    "tags": ["Web Design"],
+    "diaporama_array": [
+      {
+        "title": "Sunrise Café Logo",
+        "src": "src/assets/Portfolio/sunrise_cafe/61353.png",
+        "description": ""
+      },
+      {
+        "title": "Home Page",
+        "src": "src/assets/Portfolio/sunrise_cafe/HomePage.png",
+        "description": ""
+      },
+      {
+        "title": "Menu Page",
+        "src": "src/assets/Portfolio/sunrise_cafe/MenuPage.png",
+        "description": ""
+      },
+      {
+        "title": "About Us Page",
+        "src": "src/assets/Portfolio/sunrise_cafe/AboutUsPage.png",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "github": "",
+    "tags": ["Graphic Design"],
+    "diaporama_array": [
+      {
+        "title": "National Zoo of Ireland",
+        "src": "src/assets/Portfolio/Ireland_zoo/ireland_zoo.png",
+        "description": ""
+      },
+      {
+        "title": "Home Page",
+        "src": "src/assets/Portfolio/Ireland_zoo/brief.png",
+        "description": ""
+      },
+      {
+        "title": "Menu Page",
+        "src": "src/assets/Portfolio/Ireland_zoo/Chameleons-scaled.jpg",
+        "description": ""
+      },
+      {
+        "title": "About Us Page",
+        "src": "src/assets/Portfolio/Ireland_zoo/eclectus-parrot-1e06d6-640.jpg",
         "description": ""
       }
     ]
   }
+
+
 ]
