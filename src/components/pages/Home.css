@@ -22,7 +22,7 @@
     padding: 20px 36px;
     border-radius: 20px;
     height: 942px;
-    width: 1600px;
+    width: 110%;
     box-sizing: border-box;
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
@@ -187,6 +187,16 @@
 }
 
 @media (max-width: 1024px) {
+
+  .hero_section__container {
+    height: 968px;
+    width: 130%;
+    .hero-section-content {
+        h1{
+            width: 75%;
+        }
+    }
+  }
   .home__about_me_modalbox{
     width: 150%;
     scale: 0.7;
@@ -220,6 +230,23 @@
     height: 100vh;
     z-index: -1;
     scale: 1;
+  }
+
+  .home__carousel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 100px;
+
+  }
+
+
+  .Carousel__viewport {
+      /* overflow: hidden; */
+      height: 75vh;
+      scale: .6;
   }
 
 }
