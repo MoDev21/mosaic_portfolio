@@ -43,7 +43,7 @@ export function Carousel({...props}) {
     {
       src: "src/assets/Portfolio/antivirus/4139e2805927715ce5873dc3d84.png",
       alt: "Game Development",
-      className: "",
+      className: "hidden_img",
       width: 300,
       height: 500
     },
@@ -76,6 +76,8 @@ export function Carousel({...props}) {
       prevImages.map((image, index) =>
         index === parseInt(e_index)
           ? { ...image, className: "select_img" }
+          : index === parseInt(e_index) - 2 || index === parseInt(e_index) + 2
+            ? { ...image, className: "hidden_img" }
           : { ...image, className: "" }
       )
     );

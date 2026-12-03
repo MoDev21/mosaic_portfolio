@@ -1,28 +1,18 @@
 import { useState } from 'react'
-import ReactDOM from 'react-dom/client'
-import reactLogo from '../../assets/react.svg'
-import viteLogo from '../../assets/vite.svg'
-import heroImg from '../../assets/hero.png'
-import mosaiclogo from '../../assets/mosaic_logo.png'
 import '../../App.css'
 import './Home.css'
 import '../../css/embla.css'
-import Diamond from '../../components/atoms/Diamond'
-import Button from '../../components/atoms/Button'
 import CTAButton from '../../components/atoms/CTAButton'
-import CountButton from '../../components/atoms/CountButton'
-import LinkButton from '../../components/atoms/LinkButton'
 import Navbar from '../../components/organisme/Navbar'
 import DiamondMosaic from '../../components/molecules/DiamondMosaic'
 import { Carousel } from '../../components/organisme/Carousel'
-import Christianity from '../../assets/images/svg/christianity-prayer-svgrepo-com.svg'
+import Christianity from '../../assets/images/svg/christianity-prayer-svgrepo-com.svg';
 import Sports from '../../assets/images/svg/sports-basketball.svg'
 import Music from '../../assets/images/svg/music-notes-svgrepo-com.svg'
 import Motherboard from '../../assets/images/svg/motherboard.svg'
 import VideoGames from '../../assets/images/svg/video-games-game-controller.svg'
 import BlurBackground from '../../components/atoms/BlurBackground'
 import antivirus from '../../assets/Portfolio/antivirus/4139e2805927715ce5873dc3d84.png'
-import KofiSection from '../organisme/KofiSection'
 import Footer from '../organisme/Footer'
 import { motion, useScroll, useTransform } from 'framer-motion';
 
@@ -87,7 +77,7 @@ export default function Home({ ...props }) {
         </div>
 
       </section>
-      <section>
+      <section className="home__carousel">
         <Carousel
           activate_page={props.activate_page}
           setSelectedCategory={props.setSelectedCategory}
@@ -112,11 +102,11 @@ export default function Home({ ...props }) {
           </div>
         </div>
         <div className="hobbies_icons">
-          {/* <Christianity />
-          <Music />
-          <VideoGames />
-          <Motherboard />
-          <Sports /> */}
+          <span className="hobby_icon" style={{ '--icon-url': `url("${Christianity}")` }} role="img" aria-label="Christianity" />
+          <span className="hobby_icon" style={{ '--icon-url': `url("${Music}")` }} role="img" aria-label="Music" />
+          <span className="hobby_icon" style={{ '--icon-url': `url("${VideoGames}")` }} role="img" aria-label="Video games" />
+          <span className="hobby_icon" style={{ '--icon-url': `url("${Motherboard}")` }} role="img" aria-label="Technology" />
+          <span className="hobby_icon" style={{ '--icon-url': `url("${Sports}")` }} role="img" aria-label="Sports" />
         </div>
       </section>
       <Footer />
