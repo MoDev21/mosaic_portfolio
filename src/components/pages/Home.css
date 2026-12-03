@@ -186,3 +186,152 @@
     }
 }
 
+@media (max-width: 1024px) {
+  .home__about_me_modalbox{
+    width: 150%;
+    scale: 0.7;
+    .home__about_me_modalbox_image{
+      border-radius: 25px;
+      width: 291px;
+      height: 300px;
+      overflow: hidden;
+      padding: 200px;
+      img{
+        height: 700px;
+      }
+
+    }
+
+    .home__about_me_modalbox_info{
+      h2{
+        font-size: 4rem;
+      }
+    }
+  }
+
+  .hobbies_icons {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 24px 0;
+    height: 100vh;
+    z-index: -1;
+    scale: 1;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .home__about_me_modalbox{
+    padding: 30px 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 150%;
+    scale: 0.7;
+    .home__about_me_modalbox_image{
+      border-radius: 25px;
+      width: auto;
+      height: 300px;
+      overflow: hidden;
+      img{
+        height: 700px;
+      }
+
+    }
+
+    .home__about_me_modalbox_info{
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      justify-content: center;
+      align-items: center;
+
+      h2{
+        font-size: 4rem;
+      }
+    }
+
+
+  .hobbies_icons {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 24px 0;
+    height: 100vh;
+    z-index: -1;
+    scale: .8;
+  }
+
+  .hobbies_icons .hobby_icon {
+    width: 56px;
+    height: 56px;
+    display: inline-block;
+
+    position: relative;
+    transition: all 0.3s ease-in-out;
+    &:nth-child(1){
+      top: -50%;
+      right: -50%;
+      /* width: auto; */
+      scale: 4;
+      rotate: 1deg;
+      background: linear-gradient(359deg, #a7567f 0%, #60a5fa 100%);
+      -webkit-mask: var(--icon-url) center / contain no-repeat;
+      mask: var(--icon-url) center / contain no-repeat;
+      /* height: 44dvh; */
+    }
+    &:nth-child(2){
+        top: -37%;
+        right: -109%;
+        /* width: auto; */
+        scale: 4;
+        rotate: 30deg;
+        /* height: 44dvh; */
+        rotate: 1deg;
+        background: linear-gradient(45deg, #a7567f 0%, #60a5fa 100%);
+        -webkit-mask: var(--icon-url) center / contain no-repeat;
+        mask: var(--icon-url) center / contain no-repeat;
+    }
+    &:nth-child(3) {
+        top: -35%;
+        right: 122%;
+        /* width: auto; */
+        scale: 6;
+        rotate: 326deg;
+        /* height: 44dvh; */
+        background: linear-gradient(345deg, #a7567f 0%, #60a5fa 100%);
+        -webkit-mask: var(--icon-url) center / contain no-repeat;
+        mask: var(--icon-url) center / contain no-repeat;
+    }
+    &:nth-child(4) {
+        top: 22%;
+        right: 128%;
+        /* width: auto; */
+        scale: 4;
+        rotate: 25deg;
+        /* height: 44dvh; */
+        background: linear-gradient(204deg, #a7567f 0%, #60a5fa 100%);
+        -webkit-mask: var(--icon-url) center / contain no-repeat;
+        mask: var(--icon-url) center / contain no-repeat;
+    }
+    &:nth-child(5) {
+        top: 9%;
+        right: -52%;
+        /* width: auto; */
+        scale: 7;
+        rotate: 54deg;
+        /* height: 44dvh; */
+        background: linear-gradient(81deg, #a7567f 0%, #60a5fa 100%);
+        -webkit-mask: var(--icon-url) center / contain no-repeat;
+        mask: var(--icon-url) center / contain no-repeat;
+    }
+  }
+}
