@@ -100,8 +100,8 @@ export default function Navbar({ ...props }) {
 
 
     <nav
-      className={`navbar ${menuOpen ? 'navbar--open' : ''}`}
-
+      // className={`navbar ${menuOpen ? 'navbar--open' : ''}`}
+      className={`navbar`}
     >
       <motion.div
         className="navbar__bar"
