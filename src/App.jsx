@@ -4,7 +4,7 @@ import Home from './components/pages/Home'
 import Portfolio from './components/pages/Portfolio'
 import About from './components/pages/About'
 import Navbar from './components/organisme/Navbar'
-
+import { HashRouter, Routes, Route } from 'react-router-dom'
 
 
 
@@ -67,7 +67,42 @@ function App() {
 
   return (
     <>
-      {pages.map((page, index) => {
+      <HashRouter>
+        <Routes>
+          {/* {pages.map((page, index) => {
+            if (page.active) {
+              return (
+                  <Route path='/' element={<page.component
+                    activate_page={activate_page}
+                    selectedCategory={selectedCategory}
+                    setSelectedCategory={setSelectedCategory}
+                  />} />
+              )
+            }
+            else if (page.name == null) {
+              return(
+                <Navbar />
+              )
+            }
+          })}*/}
+          <Route path='/' element={<Home
+            activate_page={activate_page}
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+          />} />
+          <Route path='/portfolio' element={<Portfolio
+            activate_page={activate_page}
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+          />} />
+          <Route path='/about' element={<About
+            activate_page={activate_page}
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+          />} />
+        </Routes>
+      </HashRouter>
+      {/* {pages.map((page, index) => {
         if (page.active) {
           return (
             <div key={index}>
@@ -84,7 +119,7 @@ function App() {
             <Navbar />
           )
         }
-      })}
+      })}*/}
     </>
     
   )

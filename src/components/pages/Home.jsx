@@ -81,7 +81,7 @@ export default function Home({ ...props }) {
         <Carousel
           activate_page={props.activate_page}
           setSelectedCategory={props.setSelectedCategory}
-
+          
         />
       </section>
 

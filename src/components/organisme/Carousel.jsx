@@ -1,11 +1,13 @@
 import React, { useEffect } from 'react'
 import './Carousel.css'
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 export function Carousel({...props}) {
 
   // var diaporamaImages__container = document.querySelector(".Carousel__container");
   // const [selected, setSelected] = React.useState(true);
   const { scrollY } = useScroll();
+  const navigate = useNavigate();
 
   const scale = useTransform(
       scrollY,
@@ -67,11 +69,19 @@ export function Carousel({...props}) {
 
 
   function handleClick(event, e_index) {
-    console.log("clicked ", event.target.alt);
-    // event.target.className = "select_img";
-    // diaporamaImages__container.style.transform = `translate(${(e_index * 20) * -1}%, 0px)`;
-    handleScroll(event, e_index)
-    props.setSelectedCategory(event.target.alt)
+    const clickedImage = diaporamaImages[e_index];
+    console.log("clicked ", clickedImage?.alt);
+
+    // If the clicked image is already the selected/center one, navigate to portfolio
+    if (clickedImage?.className === "select_img") {
+      props.setSelectedCategory(clickedImage.alt);
+      navigate("/portfolio");
+      return;
+    }
+
+    // Otherwise, select it and scroll carousel to center it
+    handleScroll(event, e_index);
+    props.setSelectedCategory(clickedImage?.alt);
     setDiaporamaImages((prevImages) =>
       prevImages.map((image, index) =>
         index === parseInt(e_index)
@@ -117,14 +127,13 @@ export function Carousel({...props}) {
           <div
             key={index}
             className={`image__container ${image.className}`}
-            onClick={(e) => image.className === "select_img" ?
-              props.activate_page("Portfolio", image.alt) : handleClick(e, index)}
+            onClick={(e) => handleClick(e, index)}
           >
             <img src={image.src} alt={image.alt} />
             <h3>{image.alt}</h3>
             <div className="title_background"></div>
           </div>
-          ))}
+        ))}
         </div>
       </div>
       <div className="Carousel__buttons_container">

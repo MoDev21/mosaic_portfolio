@@ -6,17 +6,17 @@ import "./Navbar.css";
 
 const navigationLinks = [
     {
-      href: "#Home",
+      href: "/",
       icon: "",
       label: "Home"
     },
     {
-      href: "#Portfolio",
+      href: "/portfolio",
       icon: "",
       label: "Portfolio"
     },
         {
-      href: "#About",
+      href: "/about",
       icon: "",
       label: "About"
     },
