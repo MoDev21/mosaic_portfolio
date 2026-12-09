@@ -47,7 +47,7 @@ export default function Navbar({ ...props }) {
   const linkBorderColor = useTransform(
     scrollY,
     [0, 400],
-    ['#77777700', '#77777700']
+    [props.active_page_name === "Home" ? '#FFFFFF' : '#000000', '#000000']
   );
 
   const backdropFilter = useTransform(
@@ -91,7 +91,8 @@ export default function Navbar({ ...props }) {
       if (props.activate_page) {
           props.activate_page(page)
       }
-      setMenuOpen(false)
+    setMenuOpen(false)
+    console.log('props.active_page_name')
   }
 
 
@@ -136,7 +137,8 @@ export default function Navbar({ ...props }) {
               <ul className="navbar__links">
                 {navigationLinks.map((link, index) => (
                   <LinkButton
-                    style={{ color: color, border: linkBorderColor }}
+                    color={color}
+                    borderColor={linkBorderColor}
                     key={index}
                     link={link}
                     active={link.label === props.active_page_name}
