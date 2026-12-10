@@ -1,11 +1,13 @@
 import React, {useState} from "react";
 import './CTAButton.css'
-
+import { Link } from 'react-router-dom';
 
 export default function CTAButton({ ...props }) {
     return (
-        <button className="CTAButton" onClick={() => props.activate_page(props.page, 'All')}>
-            {props.name}
-        </button>
+      <button className="CTAButton" >
+        <Link to={props.link.href}>
+          {props.name}
+        </Link>
+      </button>
     )
 }

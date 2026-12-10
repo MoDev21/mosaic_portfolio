@@ -13,7 +13,7 @@
     backdrop-filter: blur(20px);
     overflow-y: scroll;
     /*overflow-x: hidden;*/
-    z-index: 3;
+    z-index: 2;
     button {
         background-color: #5681a738;
         border-radius: 50px;
@@ -51,14 +51,14 @@
             }
             img {
                 border-radius: 20px;
-                height: auto;
-                width: 175dvh;
+                height: 100%;
+                width: 100%;
             }
 
             video {
                 border-radius: 20px;
-                height: auto;
-                width: 175dvh;
+                height: 100%;
+                width: auto;
             }
 
 
@@ -74,7 +74,7 @@
     width: 100%;
     background-color: #f0f8ff00;
     position: fixed;
-    z-index: 2;
+    z-index: 3;
     top: 0;
     left: 0;
     pointer-events: none;
