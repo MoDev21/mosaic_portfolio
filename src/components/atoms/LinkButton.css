@@ -9,7 +9,6 @@ a {
     gap: 8px;
     text-decoration: none;
     /* transition: box-shadow 0.3s; */
-    transition: 0.3s;
     border: 0px solid #ffffff00;
     border-radius: 30px;
     font-family: var(--sans);

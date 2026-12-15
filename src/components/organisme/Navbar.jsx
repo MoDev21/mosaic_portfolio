@@ -22,7 +22,15 @@ const navigationLinks = [
     },
 ]
 
-
+{/* <li key={index} className="navbar__mobile_item">
+  <button
+    type="button"
+    className={`navbar__mobile_link ${link.label === props.active_page_name ? 'is-active' : ''}`}
+    onClick={() => handleNavClick(link.label)}
+  >
+    {link.label}
+  </button>
+</li>*/}
 
 export default function Navbar({ ...props }) {
   const { scrollY } = useScroll();
@@ -153,16 +161,17 @@ export default function Navbar({ ...props }) {
       {isCompact && menuOpen && (
           <div className="navbar__links_container">
             <ul id="navbar-menu" className="navbar__links navbar__links--mobile">
-              {navigationLinks.map((link, index) => (
-                <li key={index} className="navbar__mobile_item">
-                  <button
-                    type="button"
-                    className={`navbar__mobile_link ${link.label === props.active_page_name ? 'is-active' : ''}`}
-                    onClick={() => handleNavClick(link.label)}
-                  >
-                    {link.label}
-                  </button>
-                </li>
+            {navigationLinks.map((link, index) => (
+              <LinkButton
+                color={color}
+                borderColor={linkBorderColor}
+                key={index}
+                link={link}
+                active={link.label === props.active_page_name}
+                activate_page={props.activate_page}
+                selectedCategory={props.selectedCategory}
+                padding={'20px'}
+              />               
               ))}
             </ul>
           </div>
