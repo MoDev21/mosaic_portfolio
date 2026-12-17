@@ -16,7 +16,7 @@ const filterButtons = [
   { id: 'graphicDesign', name: 'category', value: 'Graphic Design' },
   { id: '3d', name: 'category', value: '3D Modeling' },
   { id: 'UI/UXDesign', name: 'category', value: 'UI/UX Design' },
-  { id: 'GameDev', name: 'category', value: 'Game Development' },
+  // { id: 'GameDev', name: 'category', value: 'Game Development' },
   { id: 'Animation', name: 'category', value: 'Animation' },
 ]
 

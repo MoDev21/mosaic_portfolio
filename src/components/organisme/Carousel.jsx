@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import './Carousel.css'
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useScroll, useTransform } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-export function Carousel({...props}) {
+
+export function Carousel({ ...props }) {
 
   // var diaporamaImages__container = document.querySelector(".Carousel__container");
   // const [selected, setSelected] = React.useState(true);
@@ -65,48 +66,159 @@ export function Carousel({...props}) {
     },
   ]);
 
-  // const [transitionStatus, setTransitionStatus] = React.useState("Idle");
+  const [carouselOffset, setCarouselOffset] = React.useState(0);
+  const [isDragging, setIsDragging] = React.useState(false);
+  const viewportRef = React.useRef(null);
+  const itemRefs = React.useRef([]);
+  const dragRef = React.useRef({
+    active: false,
+    pointerId: null,
+    startX: 0,
+    startOffset: 0,
+    moved: false,
+    suppressClick: false,
+  });
 
+  const getCarouselOffset = React.useCallback((index) => {
+    const viewport = viewportRef.current;
+    const item = itemRefs.current[index];
+    if (!viewport || !item) return 0;
 
-  function handleClick(event, e_index) {
-    const clickedImage = diaporamaImages[e_index];
-    console.log("clicked ", clickedImage?.alt);
+    const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+    const viewportCenter = viewport.clientWidth / 2;
+    return viewportCenter - itemCenter;
+  }, []);
 
-    // If the clicked image is already the selected/center one, navigate to portfolio
-    if (clickedImage?.className === "select_img") {
-      props.setSelectedCategory(clickedImage.alt);
-      navigate("/portfolio");
+  const selectedIndex = Math.max(0, diaporamaImages.findIndex((image) => image.className === "select_img"));
+
+  React.useEffect(() => {
+    const updateOffset = () => setCarouselOffset(getCarouselOffset(selectedIndex));
+    updateOffset();
+    window.addEventListener("resize", updateOffset);
+    return () => window.removeEventListener("resize", updateOffset);
+  }, [getCarouselOffset, selectedIndex, diaporamaImages.length]);
+
+  function selectImage(index, options = {}) {
+    const { navigateOnReselect = true } = options;
+    const clampedIndex = Math.max(0, Math.min(diaporamaImages.length - 1, index));
+    const clickedImage = diaporamaImages[clampedIndex];
+    if (!clickedImage) return;
+
+    // If the clicked image is already selected/centered, navigate to portfolio.
+    if (clickedImage.className === "select_img") {
+      if (navigateOnReselect) {
+        props.setSelectedCategory?.(clickedImage.alt);
+        navigate("/portfolio");
+      } else {
+        setCarouselOffset(getCarouselOffset(clampedIndex));
+      }
       return;
     }
 
-    // Otherwise, select it and scroll carousel to center it
-    handleScroll(event, e_index);
-    props.setSelectedCategory(clickedImage?.alt);
+    setCarouselOffset(getCarouselOffset(clampedIndex));
+    props.setSelectedCategory?.(clickedImage.alt);
     setDiaporamaImages((prevImages) =>
-      prevImages.map((image, index) =>
-        index === parseInt(e_index)
-          ? { ...image, className: "select_img" }
-          : index === parseInt(e_index) - 2 || index === parseInt(e_index) + 2
-            ? { ...image, className: "hidden_img" }
-          : { ...image, className: "" }
-      )
+      prevImages.map((image, i) => {
+        if (i === clampedIndex) return { ...image, className: "select_img" };
+        if (i < clampedIndex - 1 || i > clampedIndex + 1) return { ...image, className: "hidden_img" };
+        return { ...image, className: "" };
+      })
     );
   }
 
-  function handleScroll(event, e_index) {
-    const container = event.target.closest('.Carousel__container');
-    container.style.transform = `translate(${(e_index * -20) + 50}%, 0px)`;
-    console.log("scrolled ", container.style.transform);
+  function handleClick(index) {
+    if (dragRef.current.suppressClick) {
+      dragRef.current.suppressClick = false;
+      return;
+    }
+    selectImage(index);
   }
 
-  // function handleScrollEnd() {
-  //   setTransitionStatus("Idle");
-  //   console.log("scroll end", event.target.parentElement.parentElement.style.transform);
-  // }
+  function getClosestIndex(offset = carouselOffset) {
+    const viewport = viewportRef.current;
+    if (!viewport || itemRefs.current.length === 0) return selectedIndex;
 
+    const viewportCenter = viewport.clientWidth / 2;
+    let closestIndex = selectedIndex;
+    let closestDistance = Infinity;
+
+    itemRefs.current.forEach((item, index) => {
+      if (!item) return;
+      const itemCenter = item.offsetLeft + item.offsetWidth / 2 + offset;
+      const distance = Math.abs(viewportCenter - itemCenter);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    return closestIndex;
+  }
+
+  function handlePointerDown(event) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    dragRef.current = {
+      active: true,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startOffset: carouselOffset,
+      moved: false,
+      suppressClick: false,
+    };
+  }
+
+  function handlePointerMove(event) {
+    if (!dragRef.current.active || dragRef.current.pointerId !== event.pointerId) return;
+
+    const deltaX = event.clientX - dragRef.current.startX;
+    if (!dragRef.current.moved && Math.abs(deltaX) > 10) {
+      dragRef.current.moved = true;
+      setIsDragging(true);
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+    }
+
+    if (dragRef.current.moved) {
+      setCarouselOffset(dragRef.current.startOffset + deltaX);
+    }
+  }
+
+  function finishDrag(event) {
+    if (!dragRef.current.active) return;
+    if (dragRef.current.pointerId !== null && event.pointerId !== undefined && dragRef.current.pointerId !== event.pointerId) return;
+
+    const deltaX = (event.clientX ?? dragRef.current.startX) - dragRef.current.startX;
+    const moved = dragRef.current.moved;
+    dragRef.current.active = false;
+    dragRef.current.pointerId = null;
+    setIsDragging(false);
+
+    // Treat as a click/tap: let the button onClick handle selection/navigation.
+    if (!moved) {
+      setCarouselOffset(getCarouselOffset(selectedIndex));
+      return;
+    }
+
+    dragRef.current.suppressClick = true;
+
+    const threshold = 45;
+    let targetIndex = selectedIndex;
+    if (deltaX <= -threshold) targetIndex = selectedIndex + 1;
+    else if (deltaX >= threshold) targetIndex = selectedIndex - 1;
+    else targetIndex = getClosestIndex(dragRef.current.startOffset + deltaX);
+
+    selectImage(targetIndex, { navigateOnReselect: false });
+  }
+
+  function handlePrev() {
+    selectImage(Math.max(0, selectedIndex - 1));
+  }
+
+  function handleNext() {
+    selectImage(Math.min(diaporamaImages.length - 1, selectedIndex + 1));
+  }
 
   return (
-
     <div
       className="Carousel"
       style={{
@@ -114,31 +226,54 @@ export function Carousel({...props}) {
         opacity
       }}
     >
-      <h2 style={{ fontSize: '3rem' }}>Portfolio</h2>
-      <div className="Carousel__viewport">
+      <h2 className="Carousel__title">Portfolio</h2>
+      <div
+        className={`Carousel__viewport ${isDragging ? "is-dragging" : ""}`.trim()}
+        ref={viewportRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={finishDrag}
+        onPointerCancel={finishDrag}
+        onPointerLeave={(event) => {
+          if (dragRef.current.active) finishDrag(event);
+        }}
+      >
         <div
           className="Carousel__container"
           style={{
-            transform: `translate(30%, 0px)`,
-            transition: 'transform 0.5s'
+            transform: `translateX(${carouselOffset}px)`,
+            transition: isDragging ? 'none' : 'transform 0.45s ease'
           }}
         >
-        {diaporamaImages.map((image, index) => (
-          <div
-            key={index}
-            className={`image__container ${image.className}`}
-            onClick={(e) => handleClick(e, index)}
-          >
-            <img src={image.src} alt={image.alt} />
-            <h3>{image.alt}</h3>
-            <div className="title_background"></div>
-          </div>
-        ))}
+          {diaporamaImages.map((image, index) => (
+            <button
+              key={image.alt}
+              ref={(el) => { itemRefs.current[index] = el; }}
+              type="button"
+              className={`image__container ${image.className}`.trim()}
+              onClick={() => handleClick(index)}
+              aria-label={`Select ${image.alt}`}
+              aria-pressed={image.className === "select_img"}
+            >
+              <img src={image.src} alt={image.alt} loading="lazy" draggable="false" />
+              <h3>{image.alt}</h3>
+              <div className="title_background" aria-hidden="true"></div>
+            </button>
+          ))}
         </div>
       </div>
       <div className="Carousel__buttons_container">
-          <button className="Carousel__button" children="Prev" />
-          <button className="Carousel__button" children="Next" />
+        <button className="Carousel__button" type="button" onClick={handlePrev} disabled={selectedIndex === 0}>
+          Prev
+        </button>
+        <button
+          className="Carousel__button"
+          type="button"
+          onClick={handleNext}
+          disabled={selectedIndex === diaporamaImages.length - 1}
+        >
+          Next
+        </button>
       </div>
 
       {/* <button className="Carousel__button">

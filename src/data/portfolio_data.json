@@ -174,7 +174,38 @@
         "description": ""
       }
     ]
+  },
+  {
+    "id": 9,
+    "github": "",
+    "tags": ["3D Modeling"],
+    "diaporama_array": [
+      {
+        "title": "Gentlemen Bug",
+        "src": "src/assets/Portfolio/gentlemen_bug/Kaseka_Moise_tp2_images_1.jpg",
+        "description": ""
+      },
+      {
+        "title": "Home Page",
+        "src": "src/assets/Portfolio/gentlemen_bug/Kaseka_Moise_tp2_images_2.jpg",
+        "description": ""
+      },
+      {
+        "title": "Menu Page",
+        "src": "src/assets/Portfolio/gentlemen_bug/Kaseka_Moise_tp2_images_7.jpg",
+        "description": ""
+      },
+      {
+        "title": "About Us Page",
+        "src": "src/assets/Portfolio/gentlemen_bug/Kaseka_Moise_tp2_images_4.jpg",
+        "description": ""
+      },
+      {
+        "title": "About Us Page",
+        "src": "src/assets/Portfolio/gentlemen_bug/Kaseka_Moise_tp2_images_6.jpg",
+        "description": ""
+      }
+    ]
   }
-
 
 ]
