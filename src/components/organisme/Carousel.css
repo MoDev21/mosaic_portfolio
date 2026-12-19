@@ -30,7 +30,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    height: 100%;
+    height: 80dvh;
     gap: 10px;
     will-change: transform;
 }
@@ -103,7 +103,7 @@
         background-color: rgba(0, 0, 0, 0.8);
         filter: blur(70px);
         z-index: 0;
-        opacity: 0;
+        opacity: 1;
         transition: opacity 0.5s;
     }
 }
@@ -197,6 +197,8 @@
     .Carousel__viewport {
         min-height: clamp(340px, 56vh, 620px);
         padding: 0.75rem 0;
+        scale: 1.2;
+        overflow: inherit;
     }
 
     .Carousel__container {
@@ -225,6 +227,9 @@
     .Carousel__viewport {
         min-height: 420px;
         padding: 0.5rem 0;
+        transform-origin: center;
+        scale: 1;
+        overflow: inherit;
     }
 
     .Carousel__container {

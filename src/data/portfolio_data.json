@@ -206,6 +206,42 @@
         "description": ""
       }
     ]
+  },
+  {
+    "id": 10,
+    "github": "",
+    "tags": ["Graphic Design"],
+    "diaporama_array": [
+      {
+        "title": "Equinox",
+        "src": "src/assets/Portfolio/equinox/Kaseka_Moïse_Final.jpg",
+        "description": "Le projet qu'on devait faire pour le cours de design graphique était de créer une carte d'invitation pour un événement qui a rapport avec l'automne. "
+      },
+      {
+        "title": "Fo",
+        "src": "src/assets/Portfolio/equinox/Kaseka_Moïse_var-1.jpg",
+        "description": ""
+      },
+      {
+        "title": "Menu Page",
+        "src": "src/assets/Portfolio/equinox/Kaseka_Moïse_col-1.jpg",
+        "description": ""
+      },
+      {
+        "title": "Menu Page",
+        "src": "src/assets/Portfolio/equinox/Kaseka_Moïse_var-2.jpg",
+        "description": ""
+      },
+      {
+        "title": "Menu Page",
+        "src": "src/assets/Portfolio/equinox/Kaseka_Moïse_col-2.jpg",
+        "description": ""
+      },
+      {
+        "title": "Menu Page",
+        "src": "src/assets/Portfolio/equinox/Kaseka_Moïse_Final.jpg",
+        "description": ""
+      }
+    ]
   }
-
 ]
