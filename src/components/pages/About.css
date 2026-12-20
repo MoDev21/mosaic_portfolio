@@ -12,9 +12,10 @@ header {
     .header_content__container {    
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
         height: 100%;
+        text-align: start;
     }
 }
 
@@ -170,7 +171,7 @@ section {
     .expertise_categories__container{
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        grid-template-rows: repeat(2, 1fr);
+        grid-template-rows: repeat(1, 1fr);
         gap: 25px;
         /* Tablet */
         @media (max-width: 768px) {
@@ -328,12 +329,12 @@ section {
 /* Mobile */
 @media (max-width: 768px) {
     header {
-        min-height: 50dvh;
-        padding: 12px;
+        min-height: 97svh;
+        padding: 16px;
     }
 
     header .header_content__container h1 {
-        font-size: 2.5rem;
+        text-align: start;
     }
 
     section {

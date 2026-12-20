@@ -6,7 +6,7 @@
 }
 
 .Carousel__title {
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(4rem, 4vw, 6rem);
     margin: 0 0 1rem;
     text-align: center;
 }
@@ -197,8 +197,8 @@
     .Carousel__viewport {
         min-height: clamp(340px, 56vh, 620px);
         padding: 0.75rem 0;
-        scale: 1.2;
-        overflow: inherit;
+        scale: 1;
+        overflow: hidden;
     }
 
     .Carousel__container {
@@ -248,8 +248,8 @@
     .select_img {
         flex-basis: 82vw;
         width: 82vw;
-        height: min(72vw, 420px);
-        min-height: 280px;
+        height: min(114vw, 560px);
+        min-height: 563px;
     }
 
     .image__container h3 {

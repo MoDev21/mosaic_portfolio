@@ -243,5 +243,32 @@
         "description": ""
       }
     ]
+  },
+  {
+    "id": 11,
+    "github": "",
+    "tags": ["Graphic Design"],
+    "diaporama_array": [
+      {
+        "title": "Cosmic Crisp Poster",
+        "src": "src/assets/Portfolio/cosmic-crisp-poster/CosmicCrispv2.1.png",
+        "description": "Le projet qu'on devait faire pour le cours de design graphique était de créer une carte d'invitation pour un événement qui a rapport avec l'automne. "
+      },
+      {
+        "title": "First Version",
+        "src": "src/assets/Portfolio/cosmic-crisp-poster/CosmicCrisp.png",
+        "description": ""
+      },
+      {
+        "title": "Second Version",
+        "src": "src/assets/Portfolio/cosmic-crisp-poster/CosmicCrispv1.1.png",
+        "description": ""
+      },
+      {
+        "title": "Third Version",
+        "src": "src/assets/Portfolio/cosmic-crisp-poster/CosmicCrispv2.1.png",
+        "description": ""
+      }
+    ]
   }
 ]

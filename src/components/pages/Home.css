@@ -7,7 +7,7 @@
     place-items: center;
     flex-grow: 1;
     margin: 0 0px;
-    height: 100vh;
+    min-height: 100svh;
 
   @media (max-width: 1024px) {
     padding: 12px 20px 24px;
@@ -21,8 +21,8 @@
 
     padding: 20px 36px;
     border-radius: 20px;
-    height: 942px;
-    width: 110%;
+    min-height: min(942px, 95svh);
+    width: 100%;
     box-sizing: border-box;
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
@@ -48,7 +48,7 @@
         width: 100%;
         h1{
             text-align: left;
-            width: 90dvh;
+            width: min(100%, 900px);
             color: white;
         }
     }
@@ -65,6 +65,11 @@
 
 .home__about_me{
    margin-top: 364px;
+   position: relative;
+   width: 100%;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
 }
 
 .home__about_me_modalbox{
@@ -189,32 +194,49 @@
 @media (max-width: 1024px) {
 
   .hero_section__container {
-    height: 968px;
-    width: 130%;
+    min-height: 95svh;
+    height: auto;
+    width: 115%;
+    padding: 20px;
     .hero-section-content {
         h1{
-            width: 75%;
+            width: 100%;
+            line-height: 1.1;
         }
     }
   }
+  .home__about_me {
+    margin-top: 160px;
+    width: 100%;
+  }
   .home__about_me_modalbox{
-    width: 150%;
-    scale: 0.7;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    scale: 1;
     .home__about_me_modalbox_image{
       border-radius: 25px;
-      width: 291px;
-      height: 300px;
+      width: 100%;
+      max-width: 320px;
+      height: 320px;
       overflow: hidden;
-      padding: 200px;
+      padding: 0;
       img{
-        height: 700px;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
 
     }
 
     .home__about_me_modalbox_info{
       h2{
-        font-size: 4rem;
+        font-size: clamp(2rem, 6vw, 3rem);
+      }
+      p{
+        font-size: 1rem;
+        line-height: 1.6;
       }
     }
   }
@@ -227,9 +249,11 @@
     gap: 24px;
     flex-wrap: wrap;
     padding: 24px 0;
-    height: 100vh;
+    height: 100%;
+    width: 100%;
     z-index: -1;
-    scale: 1;
+    scale: 0.8;
+    overflow: hidden;
   }
 
   .home__carousel {
@@ -238,34 +262,54 @@
       align-items: center;
       justify-content: center;
       gap: 24px;
-      margin-top: 100px;
-
+      margin-top: 60px;
+      width: 100%;
+      /*overflow: hidden;*/
   }
 
 
   .Carousel__viewport {
-      /* overflow: hidden; */
-      height: 75vh;
-      scale: .6;
+      height: auto;
+      min-height: 320px;
+      scale: 1;
   }
 
 }
 
 @media (max-width: 768px) {
+  #center {
+    height: auto;
+    min-height: 100svh;
+    /*padding-top: 96px;*/
+  }
+
+  .hero_section__container {
+        min-height: 97svh;
+        padding: 16px;
+    }
+
+  .home__about_me {
+    margin-top: 0px;
+  }
+
   .home__about_me_modalbox{
-    padding: 30px 50px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    width: 150%;
-    scale: 0.7;
+    gap: 20px;
+    width: 100%;
+    scale: 1;
     .home__about_me_modalbox_image{
-      border-radius: 25px;
-      width: auto;
-      height: 300px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 100%;
+      height: 260px;
       overflow: hidden;
+      padding: 0;
       img{
-        height: 700px;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
 
     }
@@ -274,91 +318,45 @@
       border-radius: 25px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 16px;
       justify-content: center;
       align-items: center;
+      text-align: center;
 
       h2{
-        font-size: 4rem;
+        font-size: 2.4rem;
+      }
+      p{
+        font-size: 1rem;
       }
     }
-
+  }
 
   .hobbies_icons {
     position: absolute;
+    inset: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 24px;
+    gap: 16px;
     flex-wrap: wrap;
     padding: 24px 0;
-    height: 100vh;
+    height: 100%;
     z-index: -1;
-    scale: .8;
+    scale: 0.55;
+    opacity: 0.7;
+    pointer-events: none;
   }
 
   .hobbies_icons .hobby_icon {
     width: 56px;
     height: 56px;
     display: inline-block;
-
     position: relative;
     transition: all 0.3s ease-in-out;
-    &:nth-child(1){
-      top: -50%;
-      right: -50%;
-      /* width: auto; */
-      scale: 4;
-      rotate: 1deg;
-      background: linear-gradient(359deg, #a7567f 0%, #60a5fa 100%);
-      -webkit-mask: var(--icon-url) center / contain no-repeat;
-      mask: var(--icon-url) center / contain no-repeat;
-      /* height: 44dvh; */
-    }
-    &:nth-child(2){
-        top: -37%;
-        right: -109%;
-        /* width: auto; */
-        scale: 4;
-        rotate: 30deg;
-        /* height: 44dvh; */
-        rotate: 1deg;
-        background: linear-gradient(45deg, #a7567f 0%, #60a5fa 100%);
-        -webkit-mask: var(--icon-url) center / contain no-repeat;
-        mask: var(--icon-url) center / contain no-repeat;
-    }
-    &:nth-child(3) {
-        top: -35%;
-        right: 122%;
-        /* width: auto; */
-        scale: 6;
-        rotate: 326deg;
-        /* height: 44dvh; */
-        background: linear-gradient(345deg, #a7567f 0%, #60a5fa 100%);
-        -webkit-mask: var(--icon-url) center / contain no-repeat;
-        mask: var(--icon-url) center / contain no-repeat;
-    }
-    &:nth-child(4) {
-        top: 22%;
-        right: 128%;
-        /* width: auto; */
-        scale: 4;
-        rotate: 25deg;
-        /* height: 44dvh; */
-        background: linear-gradient(204deg, #a7567f 0%, #60a5fa 100%);
-        -webkit-mask: var(--icon-url) center / contain no-repeat;
-        mask: var(--icon-url) center / contain no-repeat;
-    }
-    &:nth-child(5) {
-        top: 9%;
-        right: -52%;
-        /* width: auto; */
-        scale: 7;
-        rotate: 54deg;
-        /* height: 44dvh; */
-        background: linear-gradient(81deg, #a7567f 0%, #60a5fa 100%);
-        -webkit-mask: var(--icon-url) center / contain no-repeat;
-        mask: var(--icon-url) center / contain no-repeat;
-    }
+  }
+
+  .Carousel__container {
+    height: 60dvh;
   }
 }

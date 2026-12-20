@@ -58,13 +58,15 @@
 
 
 
+html,
 body {
   margin: 0;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 #root {
-  width: 1540px;
-  max-width: 80%;
+  width: min(1540px, calc(100% - 48px));
   margin: 0 auto;
   text-align: center;
   /* border-inline: 1px solid var(--border); */
@@ -92,11 +94,11 @@ p {
 }
 
 h1 {
-  font-size: 6rem;
+  font-size: clamp(4rem, 11vw, 6rem);
   letter-spacing: -1.68px;
   margin: 32px 0;
   @media (max-width: 1024px) {
-    font-size: 4rem;
+    /*font-size: 4rem;*/
     margin: 20px 0;
   }
 }

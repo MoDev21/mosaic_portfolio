@@ -57,7 +57,7 @@ export default function Home({ ...props }) {
 
       >
 
-        <div
+        <motion.div
           className='hero_section__container'
           style={{
             scale,
@@ -74,14 +74,14 @@ export default function Home({ ...props }) {
             <CountButton count={count} setCount={setCount} />*/}
           </div>
 
-        </div>
+        </motion.div>
 
       </section>
       <section className="home__carousel">
         <Carousel
           activate_page={props.activate_page}
           setSelectedCategory={props.setSelectedCategory}
-          
+
         />
       </section>
 

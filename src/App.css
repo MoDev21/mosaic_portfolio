@@ -66,6 +66,12 @@ section{
   margin: 230px 0px;
 }
 
+@media (max-width: 768px) {
+  section {
+    margin: 96px 0;
+  }
+}
+
 /* .ticks {
   position: relative;
   width: 100%;

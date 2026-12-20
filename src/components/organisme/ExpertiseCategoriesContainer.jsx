@@ -16,6 +16,9 @@ const expertise_categories = [
               "list_item__name": "JavaScript",
           },
           {
+              "list_item__name": "TypeScript",
+          },
+          {
               "list_item__name": "PHP",
           },
           {
@@ -45,7 +48,7 @@ const expertise_categories = [
               "list_item__name": "Prototyping",
           },
           {
-              "list_item__name": "Affinity Designer",
+              "list_item__name": "Affinity Studio",
           },
 
         ]
@@ -64,20 +67,20 @@ const expertise_categories = [
             },
         ]
   },
-  {
-      "expertise_category__name": "Game Development",
-      "expertise_category__list": [
-          {
-              "list_item__name": "Godot",
-          },
-          {
-              "list_item__name": "Unity",
-          },
-          {
-              "list_item__name": "Unreal Engine",
-          },
-      ]
-  },
+  // {
+  //     "expertise_category__name": "Game Development",
+  //     "expertise_category__list": [
+  //         {
+  //             "list_item__name": "Godot",
+  //         },
+  //         {
+  //             "list_item__name": "Unity",
+  //         },
+  //         {
+  //             "list_item__name": "Unreal Engine",
+  //         },
+  //     ]
+  // },
 ]
 
 
