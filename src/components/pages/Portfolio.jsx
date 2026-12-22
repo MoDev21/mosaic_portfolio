@@ -114,7 +114,7 @@ export default function Portfolio({ ...props }) {
 
 
   return (
-    <div>
+    <div style={{ width: "100%"}}>
       <div className='portfolio_header__background_images'>
         <BlurBackground className='portfolio'/>
         {background_images.map((background_image, index) => (

@@ -42,7 +42,17 @@ export default function About({...props}) {
         </div>
     )
 
-    const aboutMeInfo = (
+    const aboutMeInfo = isCompactLayout ? (
+        <div className="about_me__section_info">
+            <h2>About me</h2>
+            {aboutMeImage}
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque tincidunt diam ac turpis tristique, ac sagittis justo tristique. Nullam cursus,
+                ligula vitae consectetur vulputate, ligula ipsum placerat arcu, ut hendrerit orci augue non purus.
+                Fusce vel ex euismod, tempor sapien ut, varius nunc.
+            </p>
+        </div>
+    ) : (
         <div className="about_me__section_info">
             <h2>About me</h2>
             <p>
@@ -74,7 +84,6 @@ export default function About({...props}) {
                     {isCompactLayout ? (
                         <>
                             {aboutMeInfo}
-                            {aboutMeImage}
                         </>
                     ) : (
                         <>
