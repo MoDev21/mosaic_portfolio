@@ -67,7 +67,12 @@ export default function Home({ ...props }) {
           <DiamondMosaic />
           <BlurBackground className='blur-background'/>
           <div className="hero-section-content">
-            <h1>Bringing imaginations into reality through GRAPHIC DESIGN</h1>
+            <div
+              className="header_title"
+            >
+              <h1>Bringing imaginations into reality through</h1>
+              <h1>GRAPHIC DESIGN</h1>
+            </div>
             {/* <p>
               Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
             </p>
@@ -94,9 +99,7 @@ export default function Home({ ...props }) {
           <div className="home__about_me_modalbox_info">
             <h2>About me</h2>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque tincidunt diam ac turpis tristique, ac sagittis justo tristique. Nullam cursus,
-              ligula vitae consectetur vulputate, ligula ipsum placerat arcu, ut hendrerit orci augue non purus.
-              Fusce vel ex euismod, tempor sapien ut, varius nunc.
+              I enjoy bringing what I imagine to life. Seeing my projects take shape is a cornerstone of my passion for design and programming. I am creative, full of ideas, adaptable, and have a keen eye for detail. I hold a DEC (Diploma of College Studies) in Multimedia Integration from Collège Maisonneuve. I have experience working with a variety of tools and technologies, including HTML, CSS, JavaScript, Adobe Photoshop, Adobe Illustrator, Adobe Premiere Pro, and Unity. I am eager to apply my skills and knowledge in a professional setting.
             </p>
             <CTAButton name="more about me" page="About" activate_page={props.activate_page} link="/portfolio"/>
           </div>

@@ -50,6 +50,21 @@
             text-align: left;
             width: min(100%, 900px);
             color: white;
+            margin: 0;
+        }
+        .header_title{
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            h1:nth-child(2){
+                display: inline-block; /* keeps gradient width tight to the text */
+                background: linear-gradient(90deg, #0629E3, #E01A1A);
+                font-weight: 900;
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                -webkit-text-fill-color: transparent; 
+            }
         }
     }
 }

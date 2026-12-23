@@ -128,8 +128,12 @@ export default function Portfolio({ ...props }) {
       <div className='portfolio_container'>
         <Navbar activate_page={props.activate_page} active_page_name="Portfolio" selectedCategory={props.selectedCategory} />
         <header>
-          <h1>Look at my <br/>
-          HANDIWORK </h1>
+          <div
+            className="header_title"
+          >
+            <h1>Look at my </h1>
+            <h1>HANDIWORK </h1>
+          </div>
           <p>Here is where you see all my work</p>
         </header>
         <div className="portfolio_content">

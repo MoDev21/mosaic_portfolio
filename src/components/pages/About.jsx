@@ -56,9 +56,7 @@ export default function About({...props}) {
         <div className="about_me__section_info">
             <h2>About me</h2>
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque tincidunt diam ac turpis tristique, ac sagittis justo tristique. Nullam cursus,
-                ligula vitae consectetur vulputate, ligula ipsum placerat arcu, ut hendrerit orci augue non purus.
-                Fusce vel ex euismod, tempor sapien ut, varius nunc.
+              I enjoy bringing what I imagine to life. Seeing my projects take shape is a cornerstone of my passion for design and programming. I am creative, full of ideas, adaptable, and have a keen eye for detail. I hold a DEC (Diploma of College Studies) in Multimedia Integration from Collège Maisonneuve. I have experience working with a variety of tools and technologies, including HTML, CSS, JavaScript, Adobe Photoshop, Adobe Illustrator, Adobe Premiere Pro, and Unity. I am eager to apply my skills and knowledge in a professional setting.
             </p>
         </div>
     )
@@ -75,7 +73,8 @@ export default function About({...props}) {
             <Navbar activate_page={props.activate_page} active_page_name="About"/>
             <header>
                 <div className="header_content__container">
-                    <h1>About Us</h1>
+                    <h1>IT’S ME,<br/>
+                    MOMOLITO!</h1>
                     <p>{isMobile ? 'Learn more about my background and skills.' : 'Welcome to our about page!'}</p>
                 </div>
             </header>
