@@ -4,10 +4,8 @@ import { Link } from 'react-router-dom';
 
 export default function CTAButton({ ...props }) {
     return (
-      <button className="CTAButton" >
-        <Link to={props.link.href}>
-          {props.name}
-        </Link>
-      </button>
+      <Link className="CTAButton" to={props.link}>
+        {props.name}
+      </Link>
     )
 }

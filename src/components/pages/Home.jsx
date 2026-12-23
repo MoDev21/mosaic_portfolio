@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import '../../App.css'
 import './Home.css'
 import '../../css/embla.css'
@@ -14,20 +14,45 @@ import VideoGames from '../../assets/images/svg/video-games-game-controller.svg'
 import BlurBackground from '../../components/atoms/BlurBackground'
 import antivirus from '../../assets/Portfolio/antivirus/4139e2805927715ce5873dc3d84.png'
 import Footer from '../organisme/Footer'
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import HeaderTitle from '../molecules/HeaderTitle'
 
-export function HeaderTitle({first_title, second_title}) {
-  return (
-    <div
-      className="header_title"
-    >
-      <h1>{first_title }</h1>
-      <h1>{second_title }</h1>
-    </div>
-  )
-}
+
+
+
+
+
 
 export default function Home({ ...props }) {
+
+  const header_second__title = [
+    'Web Development',
+    'Graphic Design',
+    '3D Modeling',
+    'UI/UX Design',
+    // 'Game Development',
+    'Animation',
+  ]
+  
+  
+  const [seconds, setSeconds] = useState(0);
+
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      setSeconds((prev) => (prev >= header_second__title.length - 1 ? 0 : prev + 1));
+    }, 1000);
+    
+    return () => clearInterval(intervalId);
+  }, [header_second__title.length]);
+
+  useEffect(() => {
+    console.log('seconds changed:', seconds);
+    if (seconds === 0) {
+      console.log('reset');
+    }
+  }, [seconds]);
+
+  
   const { scrollY } = useScroll();
   const navigationLinks = [
     {
@@ -78,7 +103,9 @@ export default function Home({ ...props }) {
           <DiamondMosaic />
           <BlurBackground className='blur-background'/>
           <div className="hero-section-content">
-            <HeaderTitle first_title={"Bringing imaginations into reality through"} second_title={"GRAPHIC DESIGN"}/>
+            <HeaderTitle
+              first_title={"Bringing imaginations into reality through"}
+              second_title={header_second__title[seconds].toUpperCase()} />
             {/* <p>
               Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
             </p>

@@ -38,7 +38,7 @@
         position: relative;
         padding: 45px;
         top: -15%;
-
+        overscroll-behavior: contain;
         .modalbox_image {
             flex: 1;
             display: flex;

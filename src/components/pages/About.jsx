@@ -8,7 +8,7 @@ import LanguageGrid from '../organisme/LanguageGrid'
 import SoftSkillList from '../organisme/SoftSkillList'
 import InterestDiv from '../organisme/InterestDiv'
 import Footer from '../organisme/Footer'
-
+import HeaderTitle from '../molecules/HeaderTitle'
 
 
 export default function About({...props}) {
@@ -73,8 +73,7 @@ export default function About({...props}) {
             <Navbar activate_page={props.activate_page} active_page_name="About"/>
             <header>
                 <div className="header_content__container">
-                    <h1>IT’S ME,<br/>
-                    MOMOLITO!</h1>
+                    <HeaderTitle first_title={"IT’S ME"} second_title={'MOMOLITO!'}/>
                     <p>{isMobile ? 'Learn more about my background and skills.' : 'Welcome to our about page!'}</p>
                 </div>
             </header>

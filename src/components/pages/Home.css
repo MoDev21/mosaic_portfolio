@@ -19,7 +19,7 @@
 
 .hero_section__container {
 
-    padding: 20px 36px;
+    padding: 20svh 32px 0px;
     border-radius: 20px;
     min-height: min(942px, 95svh);
     width: 100%;
@@ -31,7 +31,7 @@
     align-content: center;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: nowrap;
     margin: 0px 0px;
     overflow: hidden;
@@ -64,9 +64,21 @@
                 background-clip: text;
                 color: transparent;
                 -webkit-text-fill-color: transparent; 
+                
+                
             }
         }
     }
+}
+
+.appearance_animation{
+    animation: title_appearance .3s ease-in forwards;
+    opacity: 0;
+}
+
+@keyframes title_appearance {
+	0% { opacity: 0;}
+	100% { opacity: 100;}
 }
 
 .home__carousel {
@@ -212,7 +224,7 @@
     min-height: 95svh;
     height: auto;
     width: 115%;
-    padding: 20px;
+    padding: 20svh 32px 0px;
     .hero-section-content {
         h1{
             width: 100%;
@@ -300,7 +312,7 @@
 
   .hero_section__container {
         min-height: 97svh;
-        padding: 16px;
+        padding: 25svh 32px 0px;
     }
 
   .home__about_me {
