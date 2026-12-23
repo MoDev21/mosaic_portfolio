@@ -16,7 +16,16 @@ import antivirus from '../../assets/Portfolio/antivirus/4139e2805927715ce5873dc3
 import Footer from '../organisme/Footer'
 import { motion, useScroll, useTransform } from 'framer-motion';
 
-
+export function HeaderTitle({first_title, second_title}) {
+  return (
+    <div
+      className="header_title"
+    >
+      <h1>{first_title }</h1>
+      <h1>{second_title }</h1>
+    </div>
+  )
+}
 
 export default function Home({ ...props }) {
   const { scrollY } = useScroll();
@@ -49,6 +58,8 @@ export default function Home({ ...props }) {
       [400, 1000],
       ['1', '0']
   );
+
+
   return (
     <>
       <Navbar activate_page={props.activate_page} active_page_name="Home"/>
@@ -67,12 +78,7 @@ export default function Home({ ...props }) {
           <DiamondMosaic />
           <BlurBackground className='blur-background'/>
           <div className="hero-section-content">
-            <div
-              className="header_title"
-            >
-              <h1>Bringing imaginations into reality through</h1>
-              <h1>GRAPHIC DESIGN</h1>
-            </div>
+            <HeaderTitle first_title={"Bringing imaginations into reality through"} second_title={"GRAPHIC DESIGN"}/>
             {/* <p>
               Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
             </p>
