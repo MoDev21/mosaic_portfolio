@@ -36,7 +36,7 @@ export default function ModalBoxContainer({ image, onClose, onShow, ...props }) 
   //     console.log("targetElement.current ", currentTargetElement)
   //   }
   // }, [targetElementVisible]);
-
+  
   
   // console.log(image)
   return (
@@ -51,7 +51,7 @@ export default function ModalBoxContainer({ image, onClose, onShow, ...props }) 
       </div>
       <div className='modalbox_container'>
         <button onClick={onClose}>Close</button>
-
+        
         {image.diaporama_array.map((item, index) => (
           <ModalBox key={index} onSendData={handleModalBoxData} handleShowDesc={handleShowDesc} image={item} onClose={onClose} onShow={onShow} />
         ))}

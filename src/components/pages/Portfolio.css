@@ -1,7 +1,8 @@
 body{
       scrollbar-gutter: stable; 
-      overflow: hidden;
 }
+
+
 
 header{
     padding: 20px;

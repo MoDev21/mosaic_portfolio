@@ -304,6 +304,8 @@
 }
 
 @media (max-width: 768px) {
+    
+    
   #center {
     height: auto;
     min-height: 100svh;

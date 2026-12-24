@@ -226,11 +226,17 @@ section {
 
 /* Tablet */
 @media (max-width: 1024px) {
+    .About_container {
+        width: 85%;
+    }
+    
     header {
         height: auto;
         min-height: 60dvh;
         padding: 16px;
     }
+
+
 
     section {
         gap: 120px;
@@ -324,6 +330,10 @@ section {
 
 /* Mobile */
 @media (max-width: 768px) {
+
+    .About_container {
+        width: 110%;
+    }
     header {
         min-height: 97svh;
         padding: 16px;
@@ -351,6 +361,10 @@ section {
 
     .experiences__section .expience_container .experience_info_container {
         padding: 16px;
+    }
+
+    .experiences__section .expience_container .experience_info_container .experience_info_container__paragraph{
+        font-size: clamp(1.3rem, 2vw, 1.5rem);
     }
 
     .expertise__section .expertise_categories__container {
