@@ -12,8 +12,11 @@
     background-color: #00000080;
     backdrop-filter: blur(20px);
     overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     /*overflow-x: hidden;*/
-    z-index: 2;
+    z-index: 10;
+    touch-action: pan-y;
     button {
         background-color: #5681a738;
         border-radius: 50px;
@@ -38,7 +41,8 @@
         position: relative;
         padding: 45px;
         top: -15%;
-        overscroll-behavior: contain;
+        touch-action: pan-y;
+        
         .modalbox_image {
             flex: 1;
             display: flex;
@@ -46,6 +50,7 @@
             align-items: center;
             overflow: hidden;
             position: relative;
+            touch-action: pan-y;
             :hover {
                 cursor: pointer;
             }
@@ -53,6 +58,9 @@
                 border-radius: 20px;
                 height: 100%;
                 width: 100%;
+                touch-action: pan-y;
+                user-select: none;
+                -webkit-user-drag: none;
             }
 
             video {
@@ -74,7 +82,7 @@
     width: 100%;
     background-color: #f0f8ff00;
     position: fixed;
-    z-index: 3;
+    z-index: 11;
     top: 0;
     left: 0;
     pointer-events: none;

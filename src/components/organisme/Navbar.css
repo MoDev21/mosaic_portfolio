@@ -9,7 +9,7 @@ nav,
     align-items: stretch;
     margin: 0 0;
     transform: translate(-50%, -50%);
-    width: 80%;
+    width: clamp(80%, 80%, 90%);
     z-index: 2;
     box-sizing: border-box;
 }

@@ -9,9 +9,17 @@ import SoftSkillList from '../organisme/SoftSkillList'
 import InterestDiv from '../organisme/InterestDiv'
 import Footer from '../organisme/Footer'
 import HeaderTitle from '../molecules/HeaderTitle'
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useParallaxEffect } from '../../hooks/useParallaxEffet'
 
+export default function About({ ...props }) {
 
-export default function About({...props}) {
+  const { paraRef, sectionStyle, imageStyle, infoStyle } = useParallaxEffect({
+    opacity_duration: [0, 0.2, 0.8, 1],
+    opacity_value: [0, 1, 1, 0.35],
+    scale_duration: [0, 0.25, 0.8, 1],
+    scale_value: [0.94, 1, 1, 0.97],
+  })
     const [isMobile, setIsMobile] = useState(false)
     const [isTablet, setIsTablet] = useState(false)
 
@@ -72,13 +80,17 @@ export default function About({...props}) {
             </div>
             <Navbar activate_page={props.activate_page} active_page_name="About"/>
             <header>
-                <div className="header_content__container">
+                <motion.div className="header_content__container">
                     <HeaderTitle first_title={"IT’S ME"} second_title={'MOMOLITO!'}/>
                     <p>{isMobile ? 'Learn more about my background and skills.' : 'Welcome to our about page!'}</p>
-                </div>
+                </motion.div>
             </header>
             <section>
-                <div className="about_me__section">
+                <motion.div
+                  ref={paraRef}
+                  className="about_me__section"
+                  style={sectionStyle}
+                >
                     {isCompactLayout ? (
                         <>
                             {aboutMeInfo}
@@ -89,15 +101,15 @@ export default function About({...props}) {
                             {aboutMeInfo}
                         </>
                     )}
-                </div>
-                <div className="education__section">
+                </motion.div>
+                <motion.div ref={paraRef} className="education__section" style={sectionStyle}>
                     <h2>Formation</h2>
                     <div className='education__section_content'>
                       <h4>2023</h4>
                       <h3>DCS in Multimedia Integration</h3>
                       <p>Maisonneuve College</p>
                     </div>
-                </div>
+                </motion.div>
                 <div className="experiences__section">
                     <h2>Experiences</h2>
                     <ExpertiseSectionContent />

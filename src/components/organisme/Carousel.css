@@ -5,6 +5,10 @@
     height: 100%;
 }
 
+.Carousel__inner {
+    width: 100%;
+}
+
 .Carousel__title {
     font-size: clamp(4rem, 4vw, 6rem);
     margin: 0 0 1rem;
@@ -30,7 +34,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    height: 80dvh;
+    height: 60svh;
     gap: 10px;
     will-change: transform;
 }
@@ -42,14 +46,14 @@
     gap: 10px;
     justify-content: center;
     align-items: center;
-    flex: 0 0 clamp(170px, 22vw, 300px);
+    flex: 0 0 clamp(170px, 22vw, 260px);
     width: clamp(170px, 22vw, 300px);
     min-width: 0;
-    height: clamp(260px, 42vw, 500px);
+    height: clamp(260px, 42vw, 440px);
     position: relative;
     overflow: hidden;
     border-radius: 25px;
-    transition: width 0.35s ease, height 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+    transition: width 0.4s ease, height 0.4s ease, flex-basis 0.4s ease, background-color 0.4s ease;
     background-color: #222838;
     border: 2px solid rgba(119, 119, 119, 0.294);
     padding: 0;
@@ -57,6 +61,7 @@
     color: inherit;
     appearance: none;
     -webkit-appearance: none;
+    will-change: transform, opacity;
     &:hover {
         cursor: pointer;
         -webkit-user-select: none;
@@ -111,7 +116,7 @@
 .select_img {
     flex-basis: clamp(260px, 58vw, 900px);
     width: clamp(260px, 58vw, 900px);
-    height: clamp(320px, 56vw, 700px);
+    height: clamp(320px, 56vw, 100%);
     opacity: 1;
     background-color: #0e215700;
     display: flex;
@@ -195,7 +200,7 @@
 
 @media (max-width: 1024px) {
     .Carousel__viewport {
-        min-height: clamp(340px, 56vh, 620px);
+        min-height: clamp(340px, 60vh, 620px);
         padding: 0.75rem 0;
         scale: 1;
         overflow: hidden;
@@ -215,7 +220,7 @@
     .select_img {
         flex-basis: min(72vw, 560px);
         width: min(72vw, 560px);
-        height: clamp(300px, 50vw, 520px);
+        height: clamp(300px, 60vw, 520px);
     }
 }
 

@@ -18,7 +18,13 @@ export default function ModalBoxContainer({ image, onClose, onShow, ...props }) 
   // const targetElement = useRef(null);
 
   // const targetElementVisible = useInView(targetElement);
-  function handleShowDesc() {
+  const handleShowDesc = (e) => {
+    console.log('handleShowDesc ', isHideDesc)
+     e.stopPropagation();
+    setIsHideDesc(current => !current)
+  }
+
+  const closeDesc =  () => {
     console.log('handleShowDesc ', isHideDesc)
     setIsHideDesc(current => !current)
   }
@@ -36,11 +42,11 @@ export default function ModalBoxContainer({ image, onClose, onShow, ...props }) 
   //     console.log("targetElement.current ", currentTargetElement)
   //   }
   // }, [targetElementVisible]);
-  
+
   
   // console.log(image)
   return (
-    <div>
+    <div onClick={closeDesc}>
       <div className='modalbox_desc_container'>
         <button className='modalbox_desc_show_button' onClick={props.handleShowDesc}>{props.isHideDesc ? 'Show' : 'Hide'}</button>
         <DescriptionContainer
@@ -51,7 +57,7 @@ export default function ModalBoxContainer({ image, onClose, onShow, ...props }) 
       </div>
       <div className='modalbox_container'>
         <button onClick={onClose}>Close</button>
-        
+
         {image.diaporama_array.map((item, index) => (
           <ModalBox key={index} onSendData={handleModalBoxData} handleShowDesc={handleShowDesc} image={item} onClose={onClose} onShow={onShow} />
         ))}

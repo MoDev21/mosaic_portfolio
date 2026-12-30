@@ -1,26 +1,39 @@
 import React from 'react'
 import './Carousel.css'
-import { useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 
 export function Carousel({ ...props }) {
 
   // var diaporamaImages__container = document.querySelector(".Carousel__container");
   // const [selected, setSelected] = React.useState(true);
-  const { scrollY } = useScroll();
   const navigate = useNavigate();
+  const sectionRef = React.useRef(null);
 
-  const scale = useTransform(
-      scrollY,
-      [1000, 1200],
-      ['0', '1']
-  );
+  // Scroll progress for this section as it enters/leaves the viewport
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
 
-  const opacity = useTransform(
-      scrollY,
-      [1000, 1200],
-      ['0', '1']
-  );
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  // Reveal animation as the section scrolls into view
+  const sectionOpacity = useTransform(smoothProgress, [0, 0.2, 0.85, 1], [0, 1, 1, 0.35]);
+  const sectionY = useTransform(smoothProgress, [0, 0.25, 0.85, 1], [120, 0, 0, -60]);
+  const sectionScale = useTransform(smoothProgress, [0, 0.25, 0.85, 1], [0.92, 1, 1, 0.96]);
+
+  // Title parallax (moves slightly against scroll for depth)
+  const titleY = useTransform(smoothProgress, [0, 0.5, 1], [60, 0, -40]);
+  const titleOpacity = useTransform(smoothProgress, [0, 0.18, 0.85, 1], [0, 1, 1, 0]);
+
+  // Subtle track parallax
+  const trackY = useTransform(smoothProgress, [0, 0.5, 1], [40, 0, -30]);
+
   const [diaporamaImages, setDiaporamaImages] = React.useState([
     {
       src: "src/assets/images/1e83c516174771163ca1cff04aca.jpg",
@@ -91,12 +104,35 @@ export function Carousel({ ...props }) {
 
   const selectedIndex = Math.max(0, diaporamaImages.findIndex((image) => image.className === "select_img"));
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
+    if (isDragging) return;
+
     const updateOffset = () => setCarouselOffset(getCarouselOffset(selectedIndex));
     updateOffset();
-    window.addEventListener("resize", updateOffset);
-    return () => window.removeEventListener("resize", updateOffset);
-  }, [getCarouselOffset, selectedIndex, diaporamaImages.length]);
+
+    const viewport = viewportRef.current;
+    const container = viewport?.querySelector('.Carousel__container');
+    if (!viewport) return;
+
+    // Recenter when item sizes change (selected item width/flex-basis animates via CSS transition).
+    const resizeObserver = new ResizeObserver(() => {
+      if (!dragRef.current.active) {
+        setCarouselOffset(getCarouselOffset(selectedIndex));
+      }
+    });
+
+    resizeObserver.observe(viewport);
+    if (container) resizeObserver.observe(container);
+    itemRefs.current.forEach((el) => {
+      if (el) resizeObserver.observe(el);
+    });
+
+    window.addEventListener('resize', updateOffset);
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener('resize', updateOffset);
+    };
+  }, [getCarouselOffset, selectedIndex, diaporamaImages.length, isDragging]);
 
   function selectImage(index, options = {}) {
     const { navigateOnReselect = true } = options;
@@ -132,6 +168,7 @@ export function Carousel({ ...props }) {
       return;
     }
     selectImage(index);
+    
   }
 
   function getClosestIndex(offset = carouselOffset) {
@@ -141,7 +178,7 @@ export function Carousel({ ...props }) {
     const viewportCenter = viewport.clientWidth / 2;
     let closestIndex = selectedIndex;
     let closestDistance = Infinity;
-
+    console.log("getClosestIndex(() ", getCarouselOffset(selectedIndex))
     itemRefs.current.forEach((item, index) => {
       if (!item) return;
       const itemCenter = item.offsetLeft + item.offsetWidth / 2 + offset;
@@ -149,6 +186,7 @@ export function Carousel({ ...props }) {
       if (distance < closestDistance) {
         closestDistance = distance;
         closestIndex = index;
+        
       }
     });
 
@@ -196,17 +234,18 @@ export function Carousel({ ...props }) {
     // Treat as a click/tap: let the button onClick handle selection/navigation.
     if (!moved) {
       setCarouselOffset(getCarouselOffset(selectedIndex));
+      console.log("finishDrag(event) ", getCarouselOffset(selectedIndex), "viewportRef.current ", viewportRef.current)
       return;
     }
 
     dragRef.current.suppressClick = true;
 
     const threshold = 45;
-    let targetIndex = selectedIndex;
+    let targetIndex;
     if (deltaX <= -threshold) targetIndex = selectedIndex + 1;
     else if (deltaX >= threshold) targetIndex = selectedIndex - 1;
     else targetIndex = getClosestIndex(dragRef.current.startOffset + deltaX);
-
+    
     selectImage(targetIndex, { navigateOnReselect: false });
   }
 
@@ -219,70 +258,84 @@ export function Carousel({ ...props }) {
   }
 
   return (
-    <div
-      className="Carousel"
-      style={{
-        scale,
-        opacity
-      }}
-    >
-      <h2 className="Carousel__title">Portfolio</h2>
-      <div
-        className={`Carousel__viewport ${isDragging ? "is-dragging" : ""}`.trim()}
-        ref={viewportRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={finishDrag}
-        onPointerCancel={finishDrag}
-        onPointerLeave={(event) => {
-          if (dragRef.current.active) finishDrag(event);
+    <div ref={sectionRef} className="Carousel">
+      <motion.div
+        className="Carousel__inner"
+        style={{
+          opacity: sectionOpacity,
+          y: sectionY,
+          scale: sectionScale,
         }}
       >
-        <div
-          className="Carousel__container"
-          style={{
-            transform: `translateX(${carouselOffset}px)`,
-            transition: isDragging ? 'none' : 'transform 0.45s ease'
+        <motion.h2 className="Carousel__title" style={{ y: titleY, opacity: titleOpacity }}>
+          Portfolio
+        </motion.h2>
+        <motion.div
+          className={`Carousel__viewport ${isDragging ? "is-dragging" : ""}`.trim()}
+          ref={viewportRef}
+          style={{ y: trackY }}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishDrag}
+          onPointerCancel={finishDrag}
+          onPointerLeave={(event) => {
+            if (dragRef.current.active) finishDrag(event);
           }}
         >
-          {diaporamaImages.map((image, index) => (
-            <button
-              key={image.alt}
-              ref={(el) => { itemRefs.current[index] = el; }}
-              type="button"
-              className={`image__container ${image.className}`.trim()}
-              onClick={() => handleClick(index)}
-              aria-label={`Select ${image.alt}`}
-              aria-pressed={image.className === "select_img"}
-            >
-              <img src={image.src} alt={image.alt} loading="lazy" draggable="false" />
-              <h3>{image.alt}</h3>
-              <div className="title_background" aria-hidden="true"></div>
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="Carousel__buttons_container">
-        <button className="Carousel__button" type="button" onClick={handlePrev} disabled={selectedIndex === 0}>
-          Prev
-        </button>
-        <button
-          className="Carousel__button"
-          type="button"
-          onClick={handleNext}
-          disabled={selectedIndex === diaporamaImages.length - 1}
+          <div
+            className="Carousel__container"
+            style={{
+              transform: `translateX(${carouselOffset}px)`,
+              transition: isDragging ? 'none' : 'transform 0.45s ease'
+            }}
+          >
+            {diaporamaImages.map((image, index) => {
+              const distance = Math.abs(index - selectedIndex);
+              const isSelected = index === selectedIndex;
+              return (
+                <motion.button
+                  key={image.alt}
+                  ref={(el) => { itemRefs.current[index] = el; }}
+                  type="button"
+                  className={`image__container ${image.className}`.trim()}
+                  onClick={() => handleClick(index)}
+                  aria-label={`Select ${image.alt}`}
+                  aria-pressed={isSelected}
+                  initial={false}
+                  animate={{
+                    opacity: isSelected ? 1 : distance === 1 ? 0.72 : 0.18,
+                    filter: isSelected ? 'blur(0px) saturate(1)' : distance === 1 ? 'blur(0px) saturate(0.7)' : 'blur(1px) saturate(0.4)',
+                    y: isSelected ? -10 : distance === 1 ? 0 : 12,
+                  }}
+                  transition={{ type: 'spring', stiffness: 220, damping: 28 }}
+                  whileHover={isSelected ? { scale: 1.01 } : { scale: 1.02, opacity: distance === 1 ? 0.9 : 0.3 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <img src={image.src} alt={image.alt} loading="lazy" draggable="false" />
+                  <h3>{image.alt}</h3>
+                  <div className="title_background" aria-hidden="true"></div>
+                </motion.button>
+              );
+            })}
+          </div>
+        </motion.div>
+        <motion.div
+          className="Carousel__buttons_container"
+          style={{ opacity: titleOpacity }}
         >
-          Next
-        </button>
-      </div>
-
-      {/* <button className="Carousel__button">
-          Scroll to prev
-      </button>
-      <button className="Carousel__button">
-          Scroll to next
-      </button> */}
-
+          <button className="Carousel__button" type="button" onClick={handlePrev} disabled={selectedIndex === 0}>
+            Prev
+          </button>
+          <button
+            className="Carousel__button"
+            type="button"
+            onClick={handleNext}
+            disabled={selectedIndex === diaporamaImages.length - 1}
+          >
+            Next
+          </button>
+        </motion.div>
+      </motion.div>
     </div>
   )
 }

@@ -37,18 +37,23 @@ export default function FilterBar({ filterButtons, selectedCategory, onFilterCha
   return (
     <div className={`filter_bar${isCompact ? '--mobile' : ''} ${menuOpen ? 'filter_bar--mobile--open' : 'filter_bar--mobile--close'}`}>
       {/* generate the filter buttons based on the filterButtons array */}
-      <button
-        type="button"
-        className={`filter__switch ${menuOpen ? 'is-open' : ''}`}
-        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-        aria-expanded={menuOpen}
-        aria-controls="navbar-menu"
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      {isCompact ? (
+        <button
+          type="button"
+          className={`filter__switch ${menuOpen ? 'is-open' : ''}`}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          aria-controls="navbar-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      ) : (
+        ''
+      )}
+
       {filterButtons.map(button => (
           <FilterButton key={button.id} {...button} onFilterChange={onFilterChange} selectedCategory={selectedCategory} />
       ))}

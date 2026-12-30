@@ -86,6 +86,7 @@ h2 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
+  margin: 0;
 }
 
 h3,
@@ -108,7 +109,7 @@ h1 {
   }
 }
 h2 {
-  font-size: clamp(3rem, 11vw, 6rem);
+  font-size: clamp(3rem, 11vw, 4rem);
   line-height: 118%;
   letter-spacing: -0.24px;
   margin: 0 0 8px;
@@ -147,3 +148,4 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+

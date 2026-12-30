@@ -8,6 +8,7 @@
     font-weight: bold;
     width: auto;
     transition: .3a;
+    color: white !important;
     &:hover {
         cursor: pointer;
         border: 2px #acb9c573 solid;

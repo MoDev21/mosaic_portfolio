@@ -10,6 +10,9 @@ import ModalBoxContainer from '../organisme/ModalBoxContainer'
 import CTAButton from '../atoms/CTAButton'
 import Footer from '../organisme/Footer'
 import HeaderTitle from '../molecules/HeaderTitle'
+import { s } from 'framer-motion/m'
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useParallaxEffect } from '../../hooks/useParallaxEffet'
 const filterButtons = [
   { id: 'all', name: 'category', value: 'All' },
   { id: 'webDev', name: 'category', value: 'Web Development' },
@@ -43,11 +46,17 @@ const ModalBoxData =   {
 }
 
 
-const fetchedImages = import.meta.glob('../assets/images/*.{png,jpg,jpeg,svg}', { eager: true });
+// const fetchedImages = import.meta.glob('../assets/images/*.{png,jpg,jpeg,svg}', { eager: true });
 
 
 export default function Portfolio({ ...props }) {
 
+  const { paraRef, sectionStyle, imageStyle, infoStyle } = useParallaxEffect({
+    opacity_duration: [0, 0.2, 0.8, 1],
+    opacity_value: [0, 1, 1, 0.35],
+    scale_duration: [0, 0.25, 0.5, 1],
+    scale_value: [0.92, 1, 1, 0.35],
+  })
 
   const background_images = [
     {
@@ -111,7 +120,7 @@ export default function Portfolio({ ...props }) {
   //   }
   // }
 
-
+  s
 
   return (
     <div
@@ -131,11 +140,15 @@ export default function Portfolio({ ...props }) {
       {/* <button onClick={handleAddingtoJson}>Add to JSON</button>*/}
       <div className='portfolio_container'>
         <Navbar activate_page={props.activate_page} active_page_name="Portfolio" selectedCategory={props.selectedCategory} />
-        <header>
-          <HeaderTitle
-            first_title={"Look at my"}
-            second_title={"HANDIWORK"} />
-          <p>Here is where you see all my work</p>
+        <header ref={paraRef}>
+          <motion.div
+            style={sectionStyle}
+          >
+            <HeaderTitle
+              first_title={"Look at my"}
+              second_title={"HANDIWORK"} />
+            <p>Here is where you see all my work</p>
+          </motion.div>
         </header>
         <div className="portfolio_content">
           <FilterBar filterButtons={filterButtons} selectedCategory={props.selectedCategory} onFilterChange={handleFilterChange} />
